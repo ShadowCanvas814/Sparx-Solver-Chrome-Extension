@@ -64,8 +64,8 @@ https://github.com/shadowgamingyt98980-commits/WhatsApp-To-Discord-Terminal-
 ---
 
 ## 📄 Credits
-* **Lead-Creator:** ShadowCanvas814
-* **Co-Creator:** Archive_Software
+* **Lead-Creator + Website Frontend:** ShadowCanvas814
+* **Co-Creator + Website Backend:** Archive_Software
 
   Disclaimer: This tool is for educational purposes Use responsibly or dont i do not care
 
