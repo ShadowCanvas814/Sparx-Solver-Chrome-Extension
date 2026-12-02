@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sparx Solver is back</title>
+<style>
+:root{--bg:#f6f5ff;--fg:#17142b;--muted:#5d5a78;--accent:#6c4cf5;--accent-fg:#fff;--card:#fff;--line:#e2dfff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d1c;--fg:#f1efff;--muted:#a29fc4;--accent:#8b72ff;--accent-fg:#0f0d1c;--card:#1a1730;--line:#2b2750}}
+:root[data-theme="dark"]{--bg:#0f0d1c;--fg:#f1efff;--muted:#a29fc4;--accent:#8b72ff;--accent-fg:#0f0d1c;--card:#1a1730;--line:#2b2750}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{max-width:560px;width:100%;text-align:center}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;margin-bottom:24px}
+h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1 span,h2 span{color:var(--accent)}
+h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.2;margin:8px 0 28px;letter-spacing:-.01em}
+p{color:var(--muted);font-size:1.1rem;line-height:1.6;margin:0 0 28px}
+.key{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;font-size:2.4rem;font-weight:700;border-radius:18px;background:var(--card);border:2px solid var(--line);box-shadow:0 6px 0 var(--line);color:var(--accent);cursor:pointer;user-select:none;transition:transform .08s,box-shadow .08s;margin-bottom:10px}
+.key.down{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.hint{font-size:.9rem;color:var(--muted);min-height:1.4em;margin-bottom:32px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;background:var(--accent);color:var(--accent-fg);font-weight:600;text-decoration:none}
+.btn:hover{opacity:.9}
+</style>
+</head>
+<body>
+<main>
+  <div class="badge">Now in website form</div>
+  <h1>Sparx Solver<br>is <span>back.</span></h1>
+  <p>Now as a website. Sign in, Just press <strong>Z</strong>.</p>
+  <div class="key" id="key" role="button" aria-label="Press Z">Z</div>
+  <div class="hint" id="hint">Coming 2027, Q1.</div>
+  <div class="hint">Free and Opensource &mdash; Forever</div>
+  <h2>Host yourself, or use<br>our <span>Free.</span> Website</h2>
+  <a class="btn" href="https://github.com/ShadowCanvas814/Sparx-Solver-Chrome-Extension/tree/beta" target="_blank" rel="noopener">View the original on GitHub</a>
+</main>
+<script>
+(function(){
+  var key=document.getElementById('key'),hint=document.getElementById('hint');
+  var msgs=['Z pressed, Signing in.'];
+  var n=0;
+  function press(){
+    key.classList.add('down');
+    hint.textContent=msgs[n++%msgs.length];
+    setTimeout(function(){key.classList.remove('down')},120);
+  }
+  document.addEventListener('keydown',function(e){if(e.key&&e.key.toLowerCase()==='z'&&!e.repeat)press()});
+  key.addEventListener('click',press);
+})();
+</script>
+</body>
+</html>
